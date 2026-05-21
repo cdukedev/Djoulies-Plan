@@ -1,0 +1,3616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCA Fashion Prep - Djoulie's MDC Portal</title>
+  <meta name="description" content="Personal preparation dashboard and tracking application for Djoulie's Fashion Design Certification at the Miami Fashion Institute, Miami Dade College.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* -------------------------------------------------------------
+       DESIGN SYSTEM & RESET
+       ------------------------------------------------------------- */
+    :root {
+      /* Colors: Miami Sunset & Atelier Vibe */
+      --bg-gradient: linear-gradient(135deg, #06020b 0%, #0d0517 50%, #1b0928 100%);
+      --bg-color: #0d0517;
+      
+      --primary-grad: linear-gradient(135deg, #ff2d94 0%, #a01cff 100%);
+      --primary-color: #ff2d94;
+      --primary-accent: #a01cff;
+      --secondary-color: #d946ef;
+      --secondary-grad: linear-gradient(135deg, #ff8ef4 0%, #d946ef 100%);
+      
+      --accent-neon-blue: #bd00ff;
+      --accent-neon-pink: #ff007f;
+      --accent-green: #00e676;
+      --accent-orange: #ff9100;
+      
+      --text-main: #f3effa;
+      --text-muted: #9e98b3;
+      --text-dim: #645f75;
+      
+      --card-bg: rgba(28, 14, 48, 0.45);
+      --card-border: rgba(255, 255, 255, 0.06);
+      --card-border-hover: rgba(255, 45, 148, 0.3);
+      --card-glow-hover: rgba(255, 45, 148, 0.05);
+      
+      --tab-bg: rgba(18, 15, 31, 0.6);
+      --tab-active-bg: rgba(255, 45, 148, 0.15);
+      
+      --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --shadow-md: 0 10px 25px rgba(0, 0, 0, 0.2);
+      --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.35);
+      
+      --border-radius-sm: 8px;
+      --border-radius-md: 16px;
+      --border-radius-lg: 24px;
+      
+      --transition-fast: 0.2s ease;
+      --transition-normal: 0.3s ease;
+      --transition-slow: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: var(--secondary-color);
+      text-decoration: none;
+      transition: var(--transition-fast);
+    }
+
+    a:hover {
+      color: var(--primary-color);
+      text-decoration: underline;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(18, 15, 31, 0.5);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 45, 148, 0.25);
+      border-radius: var(--border-radius-sm);
+      border: 2px solid var(--bg-color);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 45, 148, 0.45);
+    }
+
+    /* -------------------------------------------------------------
+       LAYOUT STRUCTURE
+       ------------------------------------------------------------- */
+    .app-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 1024px) {
+      .app-container {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-x: hidden;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       SIDEBAR & NAVIGATION
+       ------------------------------------------------------------- */
+    aside {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      position: sticky;
+      top: 2rem;
+      height: calc(100vh - 4rem);
+    }
+
+    @media (max-width: 1024px) {
+      aside {
+        position: relative;
+        height: auto;
+        top: 0;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+    }
+
+    .brand-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--border-radius-md);
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--primary-grad);
+    }
+
+    .logo-container {
+      margin-bottom: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(255, 45, 148, 0.1);
+      border: 1px solid rgba(255, 45, 148, 0.3);
+      color: var(--primary-color);
+    }
+
+    .logo-svg {
+      width: 32px;
+      height: 32px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+
+    .brand-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      background: var(--primary-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.25rem;
+    }
+
+    .brand-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--border-radius-md);
+      padding: 0.75rem;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      overflow-y: auto;
+      flex-grow: 1;
+    }
+
+    @media (max-width: 1024px) {
+      .nav-card {
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        padding: 0.5rem;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; /* Hide scrollbar for Firefox */
+      }
+      .nav-card::-webkit-scrollbar {
+        display: none; /* Hide scrollbar for Chrome/Safari */
+      }
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--border-radius-sm);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-align: left;
+      transition: var(--transition-fast);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .nav-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2;
+      stroke: currentColor;
+      fill: none;
+    }
+
+    .nav-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .nav-btn.active {
+      color: var(--primary-color);
+      background: var(--tab-active-bg);
+      font-weight: 600;
+    }
+
+    .nav-btn.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 15%;
+      height: 70%;
+      width: 4px;
+      background: var(--primary-color);
+      border-radius: 0 4px 4px 0;
+    }
+
+    @media (max-width: 1024px) {
+      .nav-btn.active::after {
+        left: 15%;
+        bottom: 0;
+        top: auto;
+        height: 3px;
+        width: 70%;
+        border-radius: 4px 4px 0 0;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       MAIN CONTENT CONTAINER
+       ------------------------------------------------------------- */
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    /* -------------------------------------------------------------
+       HERO / TOP DASHBOARD HEADER
+       ------------------------------------------------------------- */
+    .top-header {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--border-radius-md);
+      padding: 1.5rem 2rem;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top-header::after {
+      content: '';
+      position: absolute;
+      right: -100px;
+      top: -100px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255, 45, 148, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    @media (max-width: 768px) {
+      .top-header {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+        gap: 1.5rem;
+      }
+    }
+
+    .header-details h2 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      font-weight: 800;
+    }
+
+    .header-details p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .header-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .countdown-widget {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: var(--border-radius-sm);
+      padding: 0.75rem;
+      text-align: center;
+    }
+
+    .countdown-title {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .countdown-timer {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--primary-color);
+      letter-spacing: 0.02em;
+    }
+
+    .progress-widget {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .progress-bar-container {
+      background: rgba(255, 255, 255, 0.05);
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary-grad);
+      width: 0%;
+      border-radius: 4px;
+      transition: width var(--transition-slow);
+    }
+
+    /* -------------------------------------------------------------
+       CRITICAL ALERTS
+       ------------------------------------------------------------- */
+    .alert-banner {
+      background: linear-gradient(90deg, rgba(255, 45, 148, 0.15) 0%, rgba(160, 28, 255, 0.1) 100%);
+      border: 1px solid rgba(255, 45, 148, 0.25);
+      border-radius: var(--border-radius-md);
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      position: relative;
+      animation: pulseAlert 4s infinite alternate;
+    }
+
+    @keyframes pulseAlert {
+      0% { box-shadow: 0 0 5px rgba(255, 45, 148, 0.1); }
+      100% { box-shadow: 0 0 15px rgba(255, 45, 148, 0.2); }
+    }
+
+    .alert-icon {
+      color: var(--primary-color);
+      flex-shrink: 0;
+      animation: swing 2s ease infinite alternate;
+    }
+
+    @keyframes swing {
+      0% { transform: rotate(-5deg); }
+      100% { transform: rotate(5deg); }
+    }
+
+    .alert-content h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.15rem;
+    }
+
+    .alert-content p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .alert-btn {
+      margin-left: auto;
+      background: var(--primary-grad);
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: var(--border-radius-sm);
+      transition: var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .alert-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(255, 45, 148, 0.3);
+    }
+
+    @media (max-width: 600px) {
+      .alert-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .alert-btn {
+        margin-left: 0;
+        width: 100%;
+        text-align: center;
+        margin-top: 0.5rem;
+      }
+    }
+
+    /* -------------------------------------------------------------
+       TAB CONTAINER & TAB PANELS
+       ------------------------------------------------------------- */
+    .tab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      animation: fadeIn var(--transition-normal);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tab-panel[hidden]:not([hidden="until-found"]) {
+      display: none !important;
+    }
+
+    /* -------------------------------------------------------------
+       GRID COMPONENT STYLES
+       ------------------------------------------------------------- */
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--border-radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+      position: relative;
+    }
+
+    .glass-card:hover {
+      border-color: var(--card-border-hover);
+      box-shadow: var(--shadow-lg), 0 0 25px var(--card-glow-hover);
+      transform: translateY(-2px);
+    }
+
+    .glass-card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding-bottom: 0.75rem;
+    }
+
+    .glass-card-icon {
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .glass-card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .glass-card-accent {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--primary-grad);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 0 var(--border-radius-md) 0 var(--border-radius-md);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* -------------------------------------------------------------
+       SECTIONS & HEADINGS
+       ------------------------------------------------------------- */
+    .section-title-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      position: relative;
+      padding-left: 0.75rem;
+    }
+
+    .section-title::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 20%;
+      height: 60%;
+      width: 4px;
+      background: var(--primary-grad);
+      border-radius: 2px;
+    }
+
+    /* -------------------------------------------------------------
+       TIMELINE & SCHEDULE STYLES
+       ------------------------------------------------------------- */
+    .timeline-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      position: relative;
+      padding-left: 1.5rem;
+    }
+
+    .timeline-container::before {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      left: -1.5rem;
+      top: 0.5rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary-color);
+      box-shadow: 0 0 8px var(--primary-color);
+      transform: translateX(-4px);
+    }
+
+    .timeline-time {
+      font-size: 0.75rem;
+      color: var(--primary-accent);
+      font-weight: 700;
+      margin-bottom: 0.15rem;
+      text-transform: uppercase;
+    }
+
+    .timeline-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Timetable Grid */
+    .timetable-wrapper {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      border-radius: var(--border-radius-md);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timetable {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(18, 15, 31, 0.4);
+      min-width: 800px;
+    }
+
+    .timetable th, .timetable td {
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 1rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .timetable th {
+      background: rgba(255, 255, 255, 0.02);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      color: var(--primary-color);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .timetable td:first-child {
+      font-weight: 700;
+      color: var(--secondary-color);
+      width: 120px;
+      background: rgba(255, 255, 255, 0.01);
+    }
+
+    .timetable-session {
+      font-size: 0.8rem;
+      padding: 0.5rem;
+      border-radius: var(--border-radius-sm);
+      margin-bottom: 0.4rem;
+      border-left: 3px solid;
+    }
+
+    .timetable-session:last-child {
+      margin-bottom: 0;
+    }
+
+    .session-drawing {
+      background: rgba(217, 70, 239, 0.1);
+      border-left-color: var(--secondary-color);
+    }
+
+    .session-adobe {
+      background: rgba(0, 242, 254, 0.1);
+      border-left-color: var(--accent-neon-blue);
+    }
+
+    .session-sewing {
+      background: rgba(255, 45, 148, 0.1);
+      border-left-color: var(--primary-color);
+    }
+
+    .session-pattern {
+      background: rgba(255, 145, 0, 0.1);
+      border-left-color: var(--accent-orange);
+    }
+
+    .session-research {
+      background: rgba(0, 230, 118, 0.1);
+      border-left-color: var(--accent-green);
+    }
+
+    /* -------------------------------------------------------------
+       TABLE STYLES
+       ------------------------------------------------------------- */
+    .table-wrapper {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      border-radius: var(--border-radius-md);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(18, 15, 31, 0.3);
+      font-size: 0.9rem;
+    }
+
+    .data-table th, .data-table td {
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 0.75rem 1rem;
+      text-align: left;
+    }
+
+    .data-table th {
+      background: rgba(255, 255, 255, 0.02);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      color: var(--primary-color);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .data-table tr:hover {
+      background: rgba(255, 255, 255, 0.01);
+    }
+
+    /* -------------------------------------------------------------
+       INTERACTIVE CHECKLIST STYLES
+       ------------------------------------------------------------- */
+    .checklist-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: var(--border-radius-sm);
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      user-select: none;
+      transition: var(--transition-fast);
+    }
+
+    .checklist-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 45, 148, 0.15);
+    }
+
+    .checklist-item input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+      height: 0;
+      width: 0;
+    }
+
+    .checkbox-custom {
+      height: 18px;
+      width: 18px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 3px;
+      transition: var(--transition-fast);
+      color: transparent;
+    }
+
+    .checklist-item input:checked ~ .checkbox-custom {
+      background: var(--primary-grad);
+      border-color: transparent;
+      color: white;
+    }
+
+    .checkbox-custom svg {
+      width: 12px;
+      height: 12px;
+      stroke-width: 3;
+    }
+
+    .checklist-text-wrapper {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .checklist-text {
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition-fast);
+    }
+
+    .checklist-item input:checked ~ .checklist-text-wrapper .checklist-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .checklist-subtext {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    /* -------------------------------------------------------------
+       OUTREACH TEMPLATE INTERFACES
+       ------------------------------------------------------------- */
+    .outreach-split {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .outreach-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .outreach-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .input-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .input-field {
+      background: rgba(18, 15, 31, 0.6);
+      border: 1px solid var(--card-border);
+      border-radius: var(--border-radius-sm);
+      color: var(--text-main);
+      padding: 0.6rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: var(--transition-fast);
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 10px rgba(255, 45, 148, 0.15);
+    }
+
+    .email-template-selector {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      overflow-y: auto;
+      max-height: 350px;
+    }
+
+    .selector-btn {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      padding: 0.6rem 0.9rem;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: var(--border-radius-sm);
+      transition: var(--transition-fast);
+    }
+
+    .selector-btn:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .selector-btn.active {
+      background: var(--tab-active-bg);
+      border-color: var(--primary-color);
+    }
+
+    .selector-btn-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .selector-btn-subtitle {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    .email-display-card {
+      background: rgba(18, 15, 31, 0.4);
+      border: 1px solid var(--card-border);
+      border-radius: var(--border-radius-md);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .email-metadata {
+      font-size: 0.85rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding-bottom: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .email-meta-row {
+      display: flex;
+    }
+
+    .email-meta-label {
+      width: 80px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .email-meta-val {
+      color: var(--text-main);
+    }
+
+    .email-body-editor {
+      background: rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      border-radius: var(--border-radius-sm);
+      padding: 1rem;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+      line-height: 1.5;
+      overflow-y: auto;
+      max-height: 400px;
+      color: #e0d0f5;
+    }
+
+    .email-actions {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn-action-primary {
+      background: var(--primary-grad);
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--border-radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition-fast);
+    }
+
+    .btn-action-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(255, 45, 148, 0.25);
+    }
+
+    .btn-action-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--border-radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition-fast);
+    }
+
+    .btn-action-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .copy-success-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.75rem;
+      color: var(--accent-green);
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .copy-success-badge.show {
+      opacity: 1;
+    }
+
+    /* -------------------------------------------------------------
+       PROMPT CARDS
+       ------------------------------------------------------------- */
+    .prompt-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--border-radius-md);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .prompt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--primary-color);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .prompt-text {
+      background: rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.8rem;
+      padding: 0.75rem;
+      border-radius: var(--border-radius-sm);
+      white-space: pre-wrap;
+      color: var(--secondary-color);
+    }
+
+    .prompt-btn {
+      align-self: flex-end;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--border-radius-sm);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: var(--transition-fast);
+    }
+
+    .prompt-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--primary-color);
+    }
+
+    /* -------------------------------------------------------------
+       UTILITIES & TEXT TYPOGRAPHY
+       ------------------------------------------------------------- */
+    .text-center { text-align: center; }
+    .muted { color: var(--text-muted); }
+    .dim { color: var(--text-dim); }
+    
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-primary { background: rgba(255, 45, 148, 0.15); color: var(--primary-color); }
+    .badge-secondary { background: rgba(217, 70, 239, 0.15); color: var(--secondary-color); }
+    .badge-blue { background: rgba(0, 242, 254, 0.15); color: var(--accent-neon-blue); }
+    .badge-green { background: rgba(0, 230, 118, 0.15); color: var(--accent-green); }
+    .badge-orange { background: rgba(255, 145, 0, 0.15); color: var(--accent-orange); }
+
+    .bullet-list {
+      margin-left: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .bullet-list li {
+      margin-bottom: 0.3rem;
+      font-size: 0.9rem;
+    }
+
+    .highlight-card {
+      background: linear-gradient(135deg, rgba(255, 45, 148, 0.06) 0%, rgba(217, 70, 239, 0.06) 100%);
+      border-left: 3px solid var(--primary-color);
+    }
+
+    /* -------------------------------------------------------------
+       MOBILE RESPONSIVENESS CUSTOMIZATIONS
+       ------------------------------------------------------------- */
+    @media (max-width: 768px) {
+      aside {
+        gap: 0.75rem;
+      }
+      .brand-card {
+        display: flex;
+        align-items: center;
+        text-align: left;
+        padding: 0.75rem 1rem;
+        gap: 0.75rem;
+      }
+      .brand-card::before {
+        height: 3px;
+      }
+      .logo-container {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 0;
+      }
+      .logo-svg {
+        width: 20px;
+        height: 20px;
+      }
+      .brand-title {
+        font-size: 1.1rem;
+        margin-bottom: 0;
+      }
+      .brand-subtitle {
+        font-size: 0.7rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .app-container {
+        padding: 0.75rem;
+        gap: 1rem;
+      }
+      .glass-card {
+        padding: 1rem;
+      }
+      .top-header {
+        padding: 1rem;
+      }
+      .header-details h2 {
+        font-size: 1.4rem;
+      }
+      .card-grid-2, .card-grid-3, .card-grid-4 {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .email-actions {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .email-actions button {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside>
+      <div class="brand-card">
+        <div class="logo-container">
+          <svg class="logo-svg" viewBox="0 0 24 24">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+          </svg>
+        </div>
+        <h1 class="brand-title">MFI Fashion Prep</h1>
+        <p class="brand-subtitle">Djoulie's Study Portal</p>
+      </div>
+
+      <nav class="nav-card" id="main-tabs" role="tablist">
+        <button class="nav-btn active" id="tab-overview" role="tab" aria-selected="true" aria-controls="panel-overview">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Overview & MDC Info
+        </button>
+        <button class="nav-btn" id="tab-schedule" role="tab" aria-selected="false" aria-controls="panel-schedule">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Weekly Schedule
+        </button>
+        <button class="nav-btn" id="tab-practice" role="tab" aria-selected="false" aria-controls="panel-practice">
+          <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Practice Checklist
+        </button>
+        <button class="nav-btn" id="tab-supplies" role="tab" aria-selected="false" aria-controls="panel-supplies">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Supplies & Budget
+        </button>
+        <button class="nav-btn" id="tab-industry" role="tab" aria-selected="false" aria-controls="panel-industry">
+          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          Miami Industry
+        </button>
+        <button class="nav-btn" id="tab-insights" role="tab" aria-selected="false" aria-controls="panel-insights">
+          <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Student Insights
+        </button>
+        <button class="nav-btn" id="tab-outreach" role="tab" aria-selected="false" aria-controls="panel-outreach">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Outreach Emails
+        </button>
+        <button class="nav-btn" id="tab-prompts" role="tab" aria-selected="false" aria-controls="panel-prompts">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Research Prompts
+        </button>
+      </nav>
+    </aside>
+
+    <!-- MAIN BODY -->
+    <main>
+      
+      <!-- TOP HEADER (Hero Area) -->
+      <header class="top-header">
+        <div class="header-details">
+          <h2>Djoulie's Prep Center</h2>
+          <p>MDC Miami Fashion Institute Certification • Program Start: <strong>August 24, 2026</strong></p>
+        </div>
+        
+        <div class="header-stats">
+          <div class="countdown-widget">
+            <div class="countdown-title">Countdown to Program Start</div>
+            <div class="countdown-timer" id="countdown-timer">--d --h --m --s</div>
+          </div>
+          
+          <div class="progress-widget">
+            <div class="progress-info">
+              <span>Overall Prep Completion</span>
+              <span id="progress-percent">0%</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" id="progress-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- KEY ALERTS BAR -->
+      <div class="alert-banner" id="upcoming-show-alert">
+        <div class="alert-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </div>
+        <div class="alert-content">
+          <h4>MFI Annual Graduate Fashion Show</h4>
+          <p>Upcoming on <strong>June 4, 2026 (Thu) at 8:00 PM</strong> at the Freedom Tower. Celebrates 10 Years of MFI! Excellent networking opportunity.</p>
+        </div>
+        <button class="alert-btn" onclick="activateTab('tab-outreach');">Go Draft Outreach Email</button>
+      </div>
+
+      <!-- =============================================================
+           TAB PANEL: OVERVIEW & MDC CURRICULUM
+           ============================================================= -->
+      <section class="tab-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+        <div class="section-title-bar">
+          <h2 class="section-title">Miami Fashion Institute: Overview</h2>
+        </div>
+
+        <div class="card-grid-3">
+          <div class="glass-card">
+            <div class="glass-card-accent">MDC Wolfson</div>
+            <div class="glass-card-header">
+              <div class="glass-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <h3 class="glass-card-title">Campus & Location</h3>
+            </div>
+            <p><strong>Miami Dade College, Wolfson Campus</strong></p>
+            <p class="muted" style="font-size: 0.85rem; margin-top: 0.25rem;">300 Northeast Second Avenue, Miami, FL</p>
+            <p class="muted" style="font-size: 0.85rem; margin-top: 0.5rem;">Only 2-year fashion program at a public institution in South Florida. Currently 300+ students enrolled.</p>
+          </div>
+
+          <div class="glass-card">
+            <div class="glass-card-accent">Certificate</div>
+            <div class="glass-card-header">
+              <div class="glass-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              </div>
+              <h3 class="glass-card-title">Pattern Making & Const.</h3>
+            </div>
+            <p><strong>CCC (Program Code 64002)</strong></p>
+            <ul class="bullet-list muted" style="margin-top: 0.5rem;">
+              <li><strong>Credits:</strong> 21 credits</li>
+              <li><strong>Duration:</strong> ~1 year</li>
+              <li><strong>Cost (Resident):</strong> ~$2,483</li>
+              <li><strong>Focus:</strong> Technical pattern making & construction</li>
+            </ul>
+          </div>
+
+          <div class="glass-card">
+            <div class="glass-card-accent">AS Degree</div>
+            <div class="glass-card-header">
+              <div class="glass-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+              </div>
+              <h3 class="glass-card-title">Fashion Design</h3>
+            </div>
+            <p><strong>Associate in Science (Code 22005)</strong></p>
+            <ul class="bullet-list muted" style="margin-top: 0.5rem;">
+              <li><strong>Credits:</strong> 60 credits (15 Gen Ed + 45 major)</li>
+              <li><strong>Duration:</strong> ~2 years (4 semesters)</li>
+              <li><strong>Cost (Resident):</strong> ~$7,093</li>
+              <li><strong>Focus:</strong> Design process from concept to production</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="glass-card-header">
+            <div class="glass-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
+            </div>
+            <h3 class="glass-card-title">AS Course Sequence & Prerequisites</h3>
+          </div>
+          
+          <div class="table-wrapper" style="margin-bottom: 1.5rem;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th colspan="4" style="background: rgba(217, 70, 239, 0.1); color: var(--secondary-color);">SEMESTER 1</th>
+                </tr>
+                <tr>
+                  <th style="width: 15%">Course</th>
+                  <th style="width: 45%">Title</th>
+                  <th style="width: 10%">Credits</th>
+                  <th style="width: 30%">Notes / Corequisites</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>CTE 1050</strong></td>
+                  <td>Intro to Fashion Design & Related Industries</td>
+                  <td>3</td>
+                  <td>Overview of the industry segments, history, and careers.</td>
+                </tr>
+                <tr>
+                  <td><strong>CTE 1743C</strong></td>
+                  <td>Patternmaking Level 1</td>
+                  <td>3</td>
+                  <td><span class="badge badge-orange">Corequisite: CTE 2310C</span></td>
+                </tr>
+                <tr>
+                  <td><strong>CTE 2310C</strong></td>
+                  <td>Clothing Construction Methods Level 1</td>
+                  <td>3</td>
+                  <td><span class="badge badge-orange">Corequisite: CTE 1743C</span></td>
+                </tr>
+                <tr>
+                  <td><strong>CTE 2732</strong></td>
+                  <td>Fashion Illustration Technology</td>
+                  <td>3</td>
+                  <td>Digital designs with Adobe Photoshop and Illustrator.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrapper" style="margin-bottom: 1.5rem;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th colspan="4" style="background: rgba(0, 242, 254, 0.1); color: var(--accent-neon-blue);">SEMESTER 2</th>
+                </tr>
+                <tr>
+                  <th style="width: 15%">Course</th>
+                  <th style="width: 45%">Title</th>
+                  <th style="width: 10%">Credits</th>
+                  <th style="width: 30%">Prerequisites</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>CTE 1401</strong></td>
+                  <td>Introduction to Textile Science</td>
+                  <td>3</td>
+                  <td>None</td>
+                </tr>
+                <tr>
+                  <td><strong>CTE 1721C</strong></td>
+                  <td>Fashion Design 1</td>
+                  <td>3</td>
+                  <td><span class="badge badge-primary">CTE 1743C + CTE 2310C</span></td>
+                </tr>
+                <tr>
+                  <td><strong>CTE 2330C</strong></td>
+                  <td>Clothing Construction Methods Level 2</td>
+                  <td>3</td>
+                  <td><span class="badge badge-primary">CTE 2310C</span></td>
+                </tr>
+                <tr>
+                  <td><strong>CTE 2745C</strong></td>
+                  <td>Patternmaking Level 2</td>
+                  <td>3</td>
+                  <td><span class="badge badge-primary">CTE 1743C</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrapper" style="margin-bottom: 1.5rem;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th colspan="4" style="background: rgba(255, 145, 0, 0.1); color: var(--accent-orange);">SEMESTER 3</th>
+                </tr>
+                <tr>
+                  <th style="width: 15%">Course</th>
+                  <th style="width: 45%">Title</th>
+                  <th style="width: 10%">Credits</th>
+                  <th style="width: 30%">Prerequisites</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>CTE 1841C</strong></td>
+                  <td>Apparel Evaluation & Production</td>
+                  <td>3</td>
+                  <td><span class="badge badge-primary">CTE 2330C + CTE 2745C</span></td>
+                </tr>
+                <tr>
+                  <td><strong>CTE 2342C</strong></td>
+                  <td>Clothing Construction Methods Level 3</td>
+                  <td>3</td>
+                  <td><span class="badge badge-primary">CTE 2330C</span></td>
+                </tr>
+                <tr>
+                  <td><strong>CTE 2722C</strong></td>
+                  <td>Fashion Design 2</td>
+                  <td>3</td>
+                  <td><span class="badge badge-primary">CTE 1721C</span></td>
+                </tr>
+                <tr>
+                  <td><strong>CTE 2749C</strong></td>
+                  <td>Patternmaking Level 3</td>
+                  <td>3</td>
+                  <td><span class="badge badge-primary">CTE 2745C</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrapper" style="margin-bottom: 1.5rem;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th colspan="4" style="background: rgba(0, 230, 118, 0.1); color: var(--accent-green);">SEMESTER 4</th>
+                </tr>
+                <tr>
+                  <th style="width: 15%">Course</th>
+                  <th style="width: 45%">Title</th>
+                  <th style="width: 10%">Credits</th>
+                  <th style="width: 30%">Prerequisites</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>CTE 1942</strong></td>
+                  <td>Fashion Industry Internship</td>
+                  <td>3</td>
+                  <td>Department approval</td>
+                </tr>
+                <tr>
+                  <td><strong>CTE 2120</strong></td>
+                  <td>Portfolio Collection Development</td>
+                  <td>3</td>
+                  <td><span class="badge badge-primary">CTE 2342C + CTE 2749C</span></td>
+                </tr>
+                <tr>
+                  <td><strong>CTE 2760C</strong></td>
+                  <td>Creative Design</td>
+                  <td>3</td>
+                  <td><span class="badge badge-primary">CTE 2342C + CTE 2722C + CTE 2749C</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 style="margin-top: 1.5rem; margin-bottom: 0.5rem; font-weight: 700;">General Education Requirements (15 credits)</h4>
+          <p class="muted" style="font-size: 0.9rem;">
+            ENC 1101 (English Composition 1) • PHI 2010 (Intro to Philosophy) • MGF 1130 (Mathematical Thinking) • Environmental Science Elective • Social Science Elective • Computer Competency Test (or CGS 1060C)
+          </p>
+        </div>
+
+        <div class="card-grid-2">
+          <div class="glass-card">
+            <div class="glass-card-header">
+              <div class="glass-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <h3 class="glass-card-title">MFI Core Faculty</h3>
+            </div>
+            <ul class="bullet-list muted" style="list-style-type: none; margin-left: 0;">
+              <li style="margin-bottom: 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.03); padding-bottom: 0.5rem;">
+                <strong>Saul Kapilivsky</strong> <span class="badge badge-primary">Assistant Professor</span>
+                <p style="font-size: 0.8rem; margin-top: 0.15rem;">39+ years of industry experience. Family in clothing manufacturing.</p>
+              </li>
+              <li style="margin-bottom: 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.03); padding-bottom: 0.5rem;">
+                <strong>Carlos M. Rico</strong> <span class="badge badge-secondary">Instructor</span>
+                <p style="font-size: 0.8rem; margin-top: 0.15rem;">Raised in Miami, Colombian heritage, fine art and design background.</p>
+              </li>
+              <li style="margin-bottom: 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.03); padding-bottom: 0.5rem;">
+                <strong>Leonardo De Armas</strong> <span class="badge badge-blue">Professor</span>
+                <p style="font-size: 0.8rem; margin-top: 0.15rem;">ACUE-certified, BFA in Fashion Design.</p>
+              </li>
+              <li style="margin-bottom: 0.5rem;">
+                <strong>Stephanie Dickstein</strong> <span class="badge badge-green">Professor</span>
+                <p style="font-size: 0.8rem; margin-top: 0.15rem;">Seasoned fashion industry professional.</p>
+              </li>
+            </ul>
+            <p class="muted" style="font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 0.75rem; margin-top: 0.5rem;">
+              <strong>Guest Work History:</strong> Faculty have worked with Calvin Klein, Diane Von Furstenberg, Jason Wu, Mara Hoffman, Marc Jacobs, and Zac Posen.
+            </p>
+          </div>
+
+          <div class="glass-card">
+            <div class="glass-card-header">
+              <div class="glass-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              </div>
+              <h3 class="glass-card-title">Key Academic Rules</h3>
+            </div>
+            <ul class="bullet-list muted" style="margin-top: 0.5rem;">
+              <li style="margin-bottom: 0.5rem;"><strong>Grade Target:</strong> Must earn a grade of <strong>"C" or higher</strong> in ALL fashion-specific (CTE prefix) courses to progress.</li>
+              <li style="margin-bottom: 0.5rem;"><strong>Approvals:</strong> Departmental approval is required for enrolling in individual core CTE courses.</li>
+              <li style="margin-bottom: 0.5rem;"><strong>GPA Threshold:</strong> Must maintain a minimum cumulative <strong>2.0 GPA</strong> to be eligible for the Fashion Industry Internship in Semester 4.</li>
+            </ul>
+            
+            <h4 style="margin-top: 1.25rem; font-size: 0.95rem; margin-bottom: 0.5rem;">Official Curriculum Competency Links</h4>
+            <div style="display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.8rem;">
+              <a href="https://www.mdc.edu/asa/documents/competencies/pdf/CTE1050%20Introduction%20to%20FashionDesign%20and%20Related%20Industries.pdf" target="_blank" rel="noopener">→ CTE 1050: Intro to Fashion Design</a>
+              <a href="https://www.mdc.edu/asa/documents/competencies/pdf/CTE2310C%20Clothing%20Construction%20Methods%20Level%201.pdf" target="_blank" rel="noopener">→ CTE 2310C: Construction Level 1</a>
+              <a href="https://www.mdc.edu/asa/documents/competencies/pdf/CTE2732%20Fashion%20Illustration%20Technology.pdf" target="_blank" rel="noopener">→ CTE 2732: Fashion Illustration Tech</a>
+              <a href="https://www.mdc.edu/asa/documents/competencies/pdf/CTE1721C%20Fashion%20Design%201.pdf" target="_blank" rel="noopener">→ CTE 1721C: Fashion Design 1</a>
+              <a href="https://www.mdc.edu/asa/documents/competencies/pdf/CTE1401%20Textiles.pdf" target="_blank" rel="noopener">→ CTE 1401: Textile Science</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================
+           TAB PANEL: WEEKLY SCHEDULE
+           ============================================================= -->
+      <section class="tab-panel" id="panel-schedule" role="tabpanel" aria-labelledby="tab-schedule" hidden="until-found">
+        <div class="section-title-bar">
+          <h2 class="section-title">Weekly Practice Schedule Template</h2>
+          <span class="badge badge-primary">Target: 15-20 hrs/week</span>
+        </div>
+
+        <p class="muted" style="margin-bottom: 0.5rem;">
+          Djoulie's work hours: <strong>M-Th 8:30 AM - 5:30 PM, Fr 8:30 AM - 2:30 PM</strong>. Practice blocks are fitted inside evenings and weekends.
+        </p>
+
+        <div class="timetable-wrapper">
+          <table class="timetable">
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Time Window</th>
+                <th>Core Focus</th>
+                <th>Details & Specific Activities</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Monday</td>
+                <td>6:00 - 9:00 PM</td>
+                <td><span class="badge badge-secondary">Drawing</span></td>
+                <td>
+                  <div class="timetable-session session-drawing">
+                    <strong>6:00 - 6:30 PM:</strong> 5-min gesture croquis sketches warm-up (5-6 figures)
+                  </div>
+                  <div class="timetable-session session-drawing">
+                    <strong>6:30 - 7:30 PM:</strong> Current week's drawing skill (e.g., figure details or texture rendering)
+                  </div>
+                  <div class="timetable-session session-research">
+                    <strong>7:30 - 9:00 PM:</strong> Read fashion history/textbook chapter or watch tutorial
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Tuesday</td>
+                <td>6:00 - 9:00 PM</td>
+                <td><span class="badge badge-blue">Adobe Illustrator</span></td>
+                <td>
+                  <div class="timetable-session session-drawing">
+                    <strong>6:00 - 6:15 PM:</strong> Select yesterday's sketch to digitize
+                  </div>
+                  <div class="timetable-session session-adobe">
+                    <strong>6:15 - 7:45 PM:</strong> Pen tool practice / draw vector flat components
+                  </div>
+                  <div class="timetable-session session-adobe">
+                    <strong>7:45 - 9:00 PM:</strong> Create clean flats library in Illustrator
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Wednesday</td>
+                <td>6:00 - 9:30 PM</td>
+                <td><span class="badge badge-primary">Sewing & Const.</span></td>
+                <td>
+                  <div class="timetable-session session-sewing">
+                    <strong>6:00 - 8:30 PM:</strong> Set up machine, practice seams, or build simple practice garments
+                  </div>
+                  <div class="timetable-session session-sewing">
+                    <strong>8:30 - 9:00 PM:</strong> Press seams flat/open, document construction steps with photos
+                  </div>
+                  <div class="timetable-session session-research">
+                    <strong>9:00 - 9:30 PM:</strong> Clean up sewing table, prep materials for next session
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Thursday</td>
+                <td>6:00 - 9:00 PM</td>
+                <td><span class="badge badge-orange">Pattern Making</span></td>
+                <td>
+                  <div class="timetable-session session-pattern">
+                    <strong>6:00 - 7:00 PM:</strong> Armstrong Patternmaking text exercises
+                  </div>
+                  <div class="timetable-session session-pattern">
+                    <strong>7:00 - 8:00 PM:</strong> Draft blocks on pattern paper, practice dart manipulation
+                  </div>
+                  <div class="timetable-session session-research">
+                    <strong>8:00 - 9:00 PM:</strong> Textiles study (Kadolph) or fabric swatching
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Friday</td>
+                <td>3:00 - 9:00 PM</td>
+                <td><span class="badge badge-primary">Power Session</span></td>
+                <td>
+                  <div class="timetable-session session-research">
+                    <strong>3:00 - 4:00 PM:</strong> Trend research (Vogue Runway), plan weekend project
+                  </div>
+                  <div class="timetable-session session-sewing">
+                    <strong>4:00 - 7:00 PM:</strong> Uninterrupted sewing session (constructing major garments)
+                  </div>
+                  <div class="timetable-session session-drawing">
+                    <strong>7:30 - 8:30 PM:</strong> Photograph projects, update visual process notebook
+                  </div>
+                  <div class="timetable-session session-adobe">
+                    <strong>8:30 - 9:00 PM:</strong> Start learning CLO3D basics / tutorial exploration
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Saturday</td>
+                <td>9:00 AM - 6:00 PM</td>
+                <td><span class="badge badge-primary">Studio Day</span></td>
+                <td>
+                  <div class="timetable-session session-drawing">
+                    <strong>9:00 - 9:30 AM:</strong> Quick morning croquis sketches
+                  </div>
+                  <div class="timetable-session session-sewing">
+                    <strong>9:30 AM - 12:30 PM:</strong> Sewing project block (garment construction & fitting)
+                  </div>
+                  <div class="timetable-session session-pattern">
+                    <strong>1:30 - 3:30 PM:</strong> Paper drafting sloper blocks or digital Illustrator flats
+                  </div>
+                  <div class="timetable-session session-drawing">
+                    <strong>4:00 - 5:30 PM:</strong> Sketchbook expansion (creative design concepts)
+                  </div>
+                  <div class="timetable-session session-research">
+                    <strong>5:30 - 6:00 PM:</strong> Weekly visual summary updates and progress photography
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Sunday</td>
+                <td>10:00 AM - 3:00 PM</td>
+                <td><span class="badge badge-green">Research & Rest</span></td>
+                <td>
+                  <div class="timetable-session session-research">
+                    <strong>10:00 AM - 12:00 PM:</strong> Study major designers, review textiles
+                  </div>
+                  <div class="timetable-session session-research">
+                    <strong>1:00 - 2:00 PM:</strong> Set goals for next week, organize materials
+                  </div>
+                  <div class="timetable-session session-research">
+                    <strong>2:00 - 3:00 PM:</strong> Visit local stores / find fabric store inspiration
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-grid-2" style="margin-top: 1.5rem;">
+          <!-- Consistency Tips -->
+          <div class="glass-card highlight-card">
+            <div class="glass-card-header">
+              <div class="glass-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <h3 class="glass-card-title">Tips for Practice Consistency</h3>
+            </div>
+            <ul class="bullet-list muted" style="font-size: 0.85rem;">
+              <li><strong>Night Before Prep:</strong> Gather sewing notches, print patterns, and open Illustrator files before sleeping so you don't waste setup time during practice slots.</li>
+              <li><strong>Friday Power Block:</strong> Protect this time fiercely. It is your longest uninterrupted block.</li>
+              <li><strong>Saturday Studio:</strong> Treat Saturday like a physical MDC campus studio. Start strictly at 9:00 AM.</li>
+              <li><strong>Sunday Rest:</strong> Keep Sunday activities light and inspiring (e.g. sketching ideas, browsing Pinterest). Don't burn out.</li>
+              <li><strong>Visual Documentation:</strong> Keep your camera nearby. Photograph works-in-progress, not just final fits. It is a major grading element.</li>
+            </ul>
+          </div>
+
+          <!-- Available Practice Windows -->
+          <div class="glass-card">
+            <div class="glass-card-header">
+              <div class="glass-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <h3 class="glass-card-title">Djoulie's Sizable Windows</h3>
+            </div>
+            <ul class="bullet-list muted" style="font-size: 0.85rem;">
+              <li><strong>Monday - Thursday evenings:</strong> 6:00 PM - 9:30 PM (3.5 hrs available daily)</li>
+              <li><strong>Friday afternoon/evening:</strong> 3:00 PM - 9:30 PM (6.5 hrs available)</li>
+              <li><strong>Saturday:</strong> Full day studio (8 - 10 hrs available)</li>
+              <li><strong>Sunday:</strong> Sourcing and planning (6 - 8 hrs available)</li>
+              <li><strong>Weekly Total Available Time:</strong> ~30 - 35 hours</li>
+              <li><strong>Sustainable Goal:</strong> 15 - 20 hours/week (prevents pre-program burnout)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="section-title-bar" style="margin-top: 1.5rem;">
+          <h2 class="section-title">Monthly Progression Checklist</h2>
+        </div>
+
+        <div class="card-grid-2">
+          <div class="glass-card">
+            <h3 style="margin-bottom: 1rem; color: var(--secondary-color);">May 2026: Foundation</h3>
+            <div class="checklist-group" data-progress-group="milestone-may">
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="may-1" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Practice 9-head croquis proportions</span>
+                  <span class="checklist-subtext">Sketch 100 quick figures to build muscle memory.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="may-2" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Learn sewing machine basics</span>
+                  <span class="checklist-subtext">Thread, wind bobbins, sew straight lines, curves, and corners.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="may-3" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Get textbooks ordered</span>
+                  <span class="checklist-subtext">Try to find Helen Joseph-Armstrong's 5th Edition used.</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <h3 style="margin-bottom: 1rem; color: var(--accent-neon-blue);">June 2026: Building Blocks</h3>
+            <div class="checklist-group" data-progress-group="milestone-june">
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="june-1" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Construct first A-line skirt project</span>
+                  <span class="checklist-subtext">Practice installing centered zipper & waist finish.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="june-2" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Draft basic bodice & skirt blocks</span>
+                  <span class="checklist-subtext">Self-study Armstrong Ch 1-3. Measure body correctly.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="june-3" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Create Illustrator T-shirt flats</span>
+                  <span class="checklist-subtext">Practice Pen tool, symmetry, paths, & layers.</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <h3 style="margin-bottom: 1rem; color: var(--accent-orange);">July 2026: Integration</h3>
+            <div class="checklist-group" data-progress-group="milestone-july">
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="july-1" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Construct blouse or shift dress</span>
+                  <span class="checklist-subtext">Practice invisible zippers, sleeve insertion, and darts.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="july-2" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Dart manipulation paper practices</span>
+                  <span class="checklist-subtext">Learn to move bust/waist darts using slash & pivot.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="july-3" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Watch CLO3D basic tutorials</span>
+                  <span class="checklist-subtext">Import 2D CAD blocks, stitch on avatar, run simulation.</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <h3 style="margin-bottom: 1rem; color: var(--accent-green);">August 2026: Refinement</h3>
+            <div class="checklist-group" data-progress-group="milestone-august">
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="aug-1" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Review and test bodice slopers</span>
+                  <span class="checklist-subtext">Sew test muslins, correct fit issues.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="aug-2" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Compile Mini-Collection flats</span>
+                  <span class="checklist-subtext">5-6 coordinated outfits drawn digitally in Adobe.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="aug-3" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Prepare final supply toolkit</span>
+                  <span class="checklist-subtext">Confirm scissors, rulers, needles, paper, and blocks.</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================
+           TAB PANEL: PRACTICE CHECKLIST
+           ============================================================= -->
+      <section class="tab-panel" id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" hidden="until-found">
+        <div class="section-title-bar">
+          <h2 class="section-title">Pre-Program Skill Practice Checklist</h2>
+        </div>
+
+        <div class="card-grid-2">
+          <div class="glass-card">
+            <div class="glass-card-header">
+              <div class="glass-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <h3 class="glass-card-title">Sewing & Construction (CTE 2310C)</h3>
+            </div>
+            
+            <div class="checklist-group" data-progress-group="sewing">
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="sew-p1-1" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Threading & Bobbin winding</span>
+                  <span class="checklist-subtext">Learn tension adjustments and troubleshooting thread nesting.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="sew-p1-2" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Practice seams (5/8" allowance)</span>
+                  <span class="checklist-subtext">Sew straight seams, tight curves, and 90-degree corners.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="sew-p1-3" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Construct a simple Tote Bag</span>
+                  <span class="checklist-subtext">Basic structured assembly & clean handles.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="sew-p1-4" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Hand-stitches reference card</span>
+                  <span class="checklist-subtext">Practice running, backstitch, slip stitch, blind hem.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="sew-p2-1" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Centering a basic Zipper</span>
+                  <span class="checklist-subtext">Sew a clean zipper insertion using a standard zipper foot.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="sew-p2-2" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Sew a basic Dart</span>
+                  <span class="checklist-subtext">Sew bust and waist darts, backing off at the point, tie off.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="sew-p2-3" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Create Seam Finishes Sample Book</span>
+                  <span class="checklist-subtext">REQUIRED! French seam, flat-felled, pinked, serged.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="sew-p3-1" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Invisible Zipper installation</span>
+                  <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <span class="checklist-subtext">Use specialized presser foot to hide seam lines.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="sew-p3-2" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Fitting practice in cheap muslin</span>
+                  <span class="checklist-subtext">Learn to transfer alterations from fabric back to pattern.</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="glass-card-header">
+              <div class="glass-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </div>
+              <h3 class="glass-card-title">Fashion Illustration & Digital (CTE 2732)</h3>
+            </div>
+            
+            <div class="checklist-group" data-progress-group="illustration">
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="illus-1" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">9-head croquis figure proportions</span>
+                  <span class="checklist-subtext">Learn vertical divisions of standard design figures.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="illus-2" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Render diverse fabric textures</span>
+                  <span class="checklist-subtext">Practice denim shading, leather sheen, silk folds, knit weight.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="illus-3" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Hand-sketched technical flats</span>
+                  <span class="checklist-subtext">Draw front/back symmetric layouts showing hems, seams.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="illus-4" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Illustrator Pen & Direct Selection tool</span>
+                  <span class="checklist-subtext">Anchor points, bezier handles, joining nodes.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="illus-5" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Illustrator Symmetry & Reflect tools</span>
+                  <span class="checklist-subtext">Draw half a flat and copy/mirror for symmetry.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="illus-6" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Digitize hand-drawn flats in AI</span>
+                  <span class="checklist-subtext">Trace physical sketches, add stitching pattern details.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="illus-7" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Create textile repeat patterns in AI</span>
+                  <span class="checklist-subtext">Build swatch patterns for fabric fills.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="illus-8" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Watch CLO3D introduction guides</span>
+                  <span class="checklist-subtext">Install software, understand interface navigation.</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-grid-2">
+          <div class="glass-card">
+            <div class="glass-card-header">
+              <div class="glass-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <h3 class="glass-card-title">Pattern Making Basics (CTE 1743C)</h3>
+            </div>
+            
+            <div class="checklist-group" data-progress-group="pattern">
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="pat-1" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Study Armstrong Ch 1-3</span>
+                  <span class="checklist-subtext">Learn pattern terminology, grainline symbols, and markings.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="pat-2" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Take body measurements accurately</span>
+                  <span class="checklist-subtext">Record chest, waist, hips, neck-to-waist, armscye depths.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="pat-3" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Draft a basic Bodice Block/Sloper</span>
+                  <span class="checklist-subtext">Draft front & back blocks on heavy manila or pattern paper.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="pat-4" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Draft a basic Skirt Block</span>
+                  <span class="checklist-subtext">Calculate waist, hip ease, and dart distributions.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="pat-5" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Understand Dart Principles</span>
+                  <span class="checklist-subtext">Dart manipulation, added fullness, contouring.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="pat-6" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Practice Dart Manipulation</span>
+                  <span class="checklist-subtext">Move bodice darts from side seam to shoulder/neckline.</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="glass-card-header">
+              <div class="glass-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" /></svg>
+              </div>
+              <h3 class="glass-card-title">Textile & Sourcing (CTE 1401)</h3>
+            </div>
+            
+            <div class="checklist-group" data-progress-group="textiles">
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="tex-1" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Study fiber classifications</span>
+                  <span class="checklist-subtext">Natural (cotton, silk, wool, linen) vs synthetic (poly, nylon, rayon).</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="tex-2" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Identify weave structures</span>
+                  <span class="checklist-subtext">Learn differences between plain weave, twill, and satin.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="tex-3" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Knit vs Woven differences</span>
+                  <span class="checklist-subtext">Study stretch properties, loops, grain, and structure.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="tex-4" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Begin a fabric Swatch Book</span>
+                  <span class="checklist-subtext">Collect scraps, identify fiber content and structure, mount.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="tex-5" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Learn textile burn test</span>
+                  <span class="checklist-subtext">Safely test fibers (smell, residue, flame properties).</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Success Metrics Checklist section -->
+        <div class="glass-card" style="margin-top: 1rem;">
+          <div class="glass-card-header">
+            <div class="glass-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3 class="glass-card-title">Success Metrics (Djoulie's Goals by August)</h3>
+          </div>
+          <p class="muted" style="margin-bottom: 1rem; font-size: 0.9rem;">
+            Before classes start in August 2026, Djoulie should feel confident in checking off these foundational targets:
+          </p>
+          <div class="checklist-group" data-progress-group="metrics">
+            <label class="checklist-item">
+              <input type="checkbox" data-save-id="metric-1" onchange="calculateOverallProgress();">
+              <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="checklist-text-wrapper">
+                <span class="checklist-text">Confidently operate a home sewing machine</span>
+                <span class="checklist-subtext">Able to thread, adjust tension, change needles, and reverse-stitch without hesitation.</span>
+              </span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-save-id="metric-2" onchange="calculateOverallProgress();">
+              <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="checklist-text-wrapper">
+                <span class="checklist-text">Sew a straight line at consistent 5/8" seam allowance</span>
+                <span class="checklist-subtext">The standard industrial measurement for garment assembly.</span>
+              </span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-save-id="metric-3" onchange="calculateOverallProgress();">
+              <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="checklist-text-wrapper">
+                <span class="checklist-text">Successfully install a centered and invisible zipper</span>
+                <span class="checklist-subtext">Demonstrates clean zipper foot operation and pocket integration skills.</span>
+              </span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-save-id="metric-4" onchange="calculateOverallProgress();">
+              <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="checklist-text-wrapper">
+                <span class="checklist-text">Draw a fashion figure in correct 9-head proportions</span>
+                <span class="checklist-subtext">Familiar with major body landlines, croquis templates, and posture balance lines.</span>
+              </span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-save-id="metric-5" onchange="calculateOverallProgress();">
+              <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="checklist-text-wrapper">
+                <span class="checklist-text">Identify 10+ standard fabric types by sight or touch</span>
+                <span class="checklist-subtext">Distinguish between cotton broadcloth, denim, linen, silk charmeuse, lining, polyester, etc.</span>
+              </span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-save-id="metric-6" onchange="calculateOverallProgress();">
+              <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="checklist-text-wrapper">
+                <span class="checklist-text">Explain what a sloper/block is and name 5 seam finishes</span>
+                <span class="checklist-subtext">Clear understanding of pattern ease, grain lines, and seam finishes (French, serged, flat-felled, pinked, clean-finish).</span>
+              </span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-save-id="metric-7" onchange="calculateOverallProgress();">
+              <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="checklist-text-wrapper">
+                <span class="checklist-text">Confidently navigate Adobe Illustrator (Pen, shapes, layers)</span>
+                <span class="checklist-subtext">Essential foundations to prevent falling behind in illustration tech courses.</span>
+              </span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================
+           TAB PANEL: SUPPLIES & BUDGET
+           ============================================================= -->
+      <section class="tab-panel" id="panel-supplies" role="tabpanel" aria-labelledby="tab-supplies" hidden="until-found">
+        <div class="section-title-bar">
+          <h2 class="section-title">Supplies & Textbook Sourcing Guide</h2>
+        </div>
+
+        <div class="card-grid-2">
+          <!-- Required Books Sourcing -->
+          <div class="glass-card">
+            <div class="glass-card-header">
+              <div class="glass-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <h3 class="glass-card-title">Core Required Textbooks</h3>
+            </div>
+            
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Focus</th>
+                    <th>Book Details</th>
+                    <th>Est. Cost</th>
+                    <th>Priority</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Patternmaking</strong></td>
+                    <td>
+                      <em>Patternmaking for Fashion Design</em><br>
+                      <span class="muted" style="font-size: 0.8rem;">Helen Joseph-Armstrong (5th Ed)</span>
+                    </td>
+                    <td>$100 - $150</td>
+                    <td><span class="badge badge-primary">CRITICAL</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Draping</strong></td>
+                    <td>
+                      <em>Draping for Fashion Design</em><br>
+                      <span class="muted" style="font-size: 0.8rem;">Hilde Jaffe (5th Ed)</span>
+                    </td>
+                    <td>$80 - $120</td>
+                    <td><span class="badge badge-secondary">HIGH</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Textiles</strong></td>
+                    <td>
+                      <em>Textiles</em><br>
+                      <span class="muted" style="font-size: 0.8rem;">Sara Kadolph (11th Ed)</span>
+                    </td>
+                    <td>$100 - $150</td>
+                    <td><span class="badge badge-secondary">HIGH</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Sketching</strong></td>
+                    <td>
+                      <em>Fashion Sketchbook</em><br>
+                      <span class="muted" style="font-size: 0.8rem;">Bina Abling (flat sketching refs)</span>
+                    </td>
+                    <td>$60 - $80</td>
+                    <td><span class="badge badge-blue">MEDIUM</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            
+            <h4 style="margin-top: 1rem; font-size: 0.95rem; margin-bottom: 0.4rem;">Smart Sourcing Options:</h4>
+            <ul class="bullet-list muted">
+              <li>Check <strong>AbeBooks</strong> and <strong>ThriftBooks</strong> for used textbooks to save up to 60%.</li>
+              <li>MDC Library Reserves often holds copies for short-term library-only borrow.</li>
+              <li>Syllabus often permits one edition prior (e.g. Armstrong 4th Ed), but confirm with faculty.</li>
+            </ul>
+          </div>
+
+          <!-- Supplies Budget Summary -->
+          <div class="glass-card">
+            <div class="glass-card-header">
+              <div class="glass-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+              <h3 class="glass-card-title">Estimated Supply Budget</h3>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Estimates</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Sewing Machine</strong></td>
+                    <td>$200 - $300</td>
+                    <td><span class="badge badge-orange">INCOMING</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Sewing Notion Kits</strong></td>
+                    <td>$100 - $150</td>
+                    <td><span class="badge badge-blue">PLANNING</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Pattern Scribing Tools</strong></td>
+                    <td>$80 - $120</td>
+                    <td><span class="badge badge-blue">PLANNING</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Muslin & Practice Fabric</strong></td>
+                    <td>$100 - $150</td>
+                    <td><span class="badge badge-blue">PLANNING</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Traditional Media (Pencils/Markers)</strong></td>
+                    <td>$100 - $150</td>
+                    <td><span class="badge badge-blue">PLANNING</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Core Textbooks (Used)</strong></td>
+                    <td>$380 - $560</td>
+                    <td><span class="badge badge-orange">ACQUIRING</span></td>
+                  </tr>
+                  <tr style="font-weight: 700; background: rgba(255,255,255,0.02);">
+                    <td>Total (Essential Toolkit)</td>
+                    <td style="color: var(--primary-color);">$960 - $1,430</td>
+                    <td>-</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4 style="margin-top: 1rem; font-size: 0.95rem; margin-bottom: 0.4rem;">Budget Hacks:</h4>
+            <ul class="bullet-list muted">
+              <li><strong>Joann Fabrics:</strong> Sign up for mailing list. 40-50% off single item coupons are always active.</li>
+              <li><strong>Muslin:</strong> Buy cheap, buy in bulk (10-20 yard bolts) rather than yard-by-yard.</li>
+              <li><strong>Facebook Marketplace:</strong> Great for local dress forms/mannequins or secondary heavy-duty machines.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="section-title-bar" style="margin-top: 1rem;">
+          <h2 class="section-title">Supply Sourcing Checklist</h2>
+        </div>
+
+        <div class="card-grid-3">
+          <div class="glass-card">
+            <h3 style="margin-bottom: 1rem; font-size: 1rem; color: var(--primary-color);">Sewing Studio Basics</h3>
+            <div class="checklist-group" data-progress-group="sewing-supplies">
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="sup-sew-1" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Sewing Machine</span>
+                  <span class="checklist-subtext">Brother CS7000X or simple home sewing machine.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="sup-sew-2" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Fabric Shears (8" - 9")</span>
+                  <span class="checklist-subtext">Kai or Gingher steel dressmaker shears. Do not cut paper!</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="sup-sew-3" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Seam Ripper & Snippers</span>
+                  <span class="checklist-subtext">Every student's best friend.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="sup-sew-4" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Glass-head pins & Cushion</span>
+                  <span class="checklist-subtext">Fine steel dressmaker pins that won't melt under iron.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="sup-sew-5" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Steam Iron & pressing ham</span>
+                  <span class="checklist-subtext">Essential for flat darts, seams, and collar construction.</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <h3 style="margin-bottom: 1rem; font-size: 1rem; color: var(--secondary-color);">Pattern Drafting Tools</h3>
+            <div class="checklist-group" data-progress-group="pattern-supplies">
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="sup-pat-1" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">French Curve Ruler</span>
+                  <span class="checklist-subtext">For armscye, necklines, and crotch curve profiles.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="sup-pat-2" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">L-Square & Hip Curve Rulers</span>
+                  <span class="checklist-subtext">For side seams, waistlines, and true 90-degree lines.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="sup-pat-3" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Drafting paper roll</span>
+                  <span class="checklist-subtext">Medical exam table paper or translucent tracing rolls.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="sup-pat-4" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Pattern Notcher & Awl</span>
+                  <span class="checklist-subtext">Used to punch registration alignments on heavy paper slopers.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="sup-pat-5" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Tracing wheel & Transfer carbon</span>
+                  <span class="checklist-subtext">To mirror designs and replicate dart manipulation plans.</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <h3 style="margin-bottom: 1rem; font-size: 1rem; color: var(--accent-neon-blue);">Illustration & Fabric</h3>
+            <div class="checklist-group" data-progress-group="drawing-supplies">
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="sup-art-1" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Smooth paper Sketchbook</span>
+                  <span class="checklist-subtext">Marker-friendly paper (A4 or 9"x12").</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="sup-art-2" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Drawing markers & Fineliners</span>
+                  <span class="checklist-subtext">Copic/Prismacolor brush markers (skin/color tones), Micron pens.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="sup-art-3" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">10+ Yards cheap Muslin</span>
+                  <span class="checklist-subtext">Buy standard weight cotton muslin for pattern test fits.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="sup-art-4" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Starter Notion Pack</span>
+                  <span class="checklist-subtext">Fusible interfacing, standard 7"/9" zippers, elastic.</span>
+                </span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox" data-save-id="sup-art-5" onchange="calculateOverallProgress();">
+                <span class="checkbox-custom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span class="checklist-text-wrapper">
+                  <span class="checklist-text">Wacom tablet & Mouse</span>
+                  <span class="checklist-subtext">Critical tools for drafting digital vector flats in Illustrator.</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================
+           TAB PANEL: MIAMI INDUSTRY & CONTACTS
+           ============================================================= -->
+      <section class="tab-panel" id="panel-industry" role="tabpanel" aria-labelledby="tab-industry" hidden="until-found">
+        <div class="section-title-bar">
+          <h2 class="section-title">Miami Fashion Industry Sourcing & Landscape</h2>
+        </div>
+
+        <div class="card-grid-3">
+          <div class="glass-card">
+            <div class="glass-card-header">
+              <div class="glass-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <h3 class="glass-card-title">Swim & Resort Wear Specialty</h3>
+            </div>
+            <p class="muted" style="font-size: 0.85rem;">
+              Miami is the global epicenter for swimwear, driven by Swim Week in July.
+            </p>
+            <ul class="bullet-list muted" style="margin-top: 0.5rem; font-size: 0.8rem;">
+              <li>Over 80+ swimwear labels are headquartered in South Florida.</li>
+              <li>MFI maintains partnerships with local designers like Montce for sustainability challenges.</li>
+            </ul>
+          </div>
+
+          <div class="glass-card">
+            <div class="glass-card-header">
+              <div class="glass-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              </div>
+              <h3 class="glass-card-title">Latin Connection Hub</h3>
+            </div>
+            <p class="muted" style="font-size: 0.85rem;">
+              Gateway for Central/South American designers launching into the US market.
+            </p>
+            <ul class="bullet-list muted" style="margin-top: 0.5rem; font-size: 0.8rem;">
+              <li>Strong presence of Colombian, Brazilian, and Venezuelan design ateliers.</li>
+              <li>Bilingual communication (Spanish/Creole) is a massive competitive advantage.</li>
+            </ul>
+          </div>
+
+          <div class="glass-card">
+            <div class="glass-card-header">
+              <div class="glass-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+              </div>
+              <h3 class="glass-card-title">Florida Apparel Ranking</h3>
+            </div>
+            <p class="muted" style="font-size: 0.85rem;">
+              Florida ranks <strong>4th nationally</strong> in apparel manufacturing and distribution.
+            </p>
+            <ul class="bullet-list muted" style="margin-top: 0.5rem; font-size: 0.8rem;">
+              <li>Major manufacturing hubs clustered in Hialeah and industrial areas of Doral.</li>
+              <li>Strong corporate pathways in sourcing and logistics.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="glass-card-header">
+            <div class="glass-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            </div>
+            <h3 class="glass-card-title">Miami Fabric District & Sourcing Map</h3>
+          </div>
+          
+          <p class="muted" style="margin-bottom: 0.75rem;">
+            When buying fabrics locally for practice and projects, target these key sourcing areas:
+          </p>
+
+          <div class="card-grid-2">
+            <div style="background: rgba(0,0,0,0.15); padding: 1rem; border-radius: var(--border-radius-sm); border: 1px solid rgba(255,255,255,0.02);">
+              <h4 style="color: var(--secondary-color); margin-bottom: 0.3rem;">1. Downtown Fabric Cluster</h4>
+              <p class="muted" style="font-size: 0.85rem; line-height: 1.5; margin-bottom: 0.5rem;">
+                Located just blocks away from the <strong>MDC Wolfson Campus</strong>. Excellent for quick notions (zippers, hooks, threads) and basics. Perfect to pop into between classes.
+              </p>
+              <p class="muted" style="font-size: 0.8rem;"><strong>Local store references:</strong> Downtown fabric wholesalers near Flagler Street and NE 1st Avenue.</p>
+            </div>
+            <div style="background: rgba(0,0,0,0.15); padding: 1rem; border-radius: var(--border-radius-sm); border: 1px solid rgba(255,255,255,0.02);">
+              <h4 style="color: var(--primary-color); margin-bottom: 0.3rem;">2. Hialeah Industrial District</h4>
+              <p class="muted" style="font-size: 0.85rem; line-height: 1.5; margin-bottom: 0.5rem;">
+                The heart of physical garment manufacturing in Miami. Multiple massive warehouses selling deadstock fabrics, industrial sewing threads, pattern cardboards, and specialty trims in bulk.
+              </p>
+              <p class="muted" style="font-size: 0.8rem;"><strong>Online Sourcing fallbacks:</strong> Mood Fabrics (NYC, fast shipping), Fabric.com, and Joann (for drafting patterns/muslin staples).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Career pathways card -->
+        <div class="glass-card">
+          <div class="glass-card-header">
+            <div class="glass-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3 class="glass-card-title">Career Pathways after MDC</h3>
+          </div>
+          
+          <div class="card-grid-2">
+            <div style="background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.04); padding: 1rem; border-radius: var(--border-radius-sm);">
+              <h4 style="color: var(--accent-neon-blue); font-size: 1rem; margin-bottom: 0.5rem;">Immediate Certification Careers</h4>
+              <ul class="bullet-list muted" style="font-size: 0.8rem;">
+                <li><strong>Entry-level Design Assistant:</strong> Support line sheet drafting, flat sketches, and material boards.</li>
+                <li><strong>Pattern Maker (Associate):</strong> Turn designer mockups into technical flat cardboards.</li>
+                <li><strong>Sample Maker / Seamstress:</strong> Cut and assemble early iterations for fit reviews.</li>
+                <li><strong>Visual Merchandiser:</strong> Window styling and retail presentation strategies.</li>
+              </ul>
+            </div>
+            <div style="background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.04); padding: 1rem; border-radius: var(--border-radius-sm);">
+              <h4 style="color: var(--accent-green); font-size: 1rem; margin-bottom: 0.5rem;">Experienced Careers</h4>
+              <ul class="bullet-list muted" style="font-size: 0.8rem;">
+                <li><strong>Fashion Designer:</strong> Lead aesthetic lines, fabric decisions, and collections.</li>
+                <li><strong>Technical Designer:</strong> Ensure fit grade standards match industrial specs.</li>
+                <li><strong>Production Manager:</strong> Coordinate assembly lines, fabric deliveries, and factory timing.</li>
+                <li><strong>Merchandising Buyer:</strong> Strategize retail lines and bulk apparel purchasing.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- MFI Events & Networking Contacts -->
+        <div class="glass-card">
+          <div class="glass-card-header">
+            <div class="glass-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <h3 class="glass-card-title">MFI Key Networking Calendar</h3>
+          </div>
+
+          <div class="table-wrapper" style="margin-bottom: 1.25rem;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Event</th>
+                  <th>Timeline</th>
+                  <th>Student Opportunity</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>MFI Graduate Fashion Show</strong></td>
+                  <td>June 4, 2026</td>
+                  <td>Freedom Tower runway. Jurors: Lourdes Fernandez-Velasco, Maria Buccellati, Naeem Khan. Awards by Saks, Faith Connexion.</td>
+                </tr>
+                <tr>
+                  <td><strong>Miami Swim Week / Paraiso</strong></td>
+                  <td>July (Annually)</td>
+                  <td>World's largest swimwear event. Top opportunities for local backstage dressers.</td>
+                </tr>
+                <tr>
+                  <td><strong>Miami Fashion Week Summit</strong></td>
+                  <td>November (Annually)</td>
+                  <td>Panel discussions hosted at MDC. Free for students. Connect with designers.</td>
+                </tr>
+                <tr>
+                  <td><strong>The Show Miami (Trade Show)</strong></td>
+                  <td>March (Annually)</td>
+                  <td>Trade exhibition at Beach Convention Center. MDC students receive dedicated booths.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem;">Key Contacts to Save:</h4>
+          <div class="card-grid-2">
+            <div style="background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.04); padding: 0.75rem; border-radius: var(--border-radius-sm);">
+              <p><strong>Oscar Lopez</strong></p>
+              <p class="muted" style="font-size: 0.8rem;">MFI Department Chair</p>
+              <p style="font-size: 0.8rem; margin-top: 0.25rem;"><a href="mailto:olopez7@mdc.edu">olopez7@mdc.edu</a> • 305-237-7011</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.04); padding: 0.75rem; border-radius: var(--border-radius-sm);">
+              <p><strong>Laura Neroulias</strong></p>
+              <p class="muted" style="font-size: 0.8rem;">Public Relations Coordinator (LORA PR)</p>
+              <p style="font-size: 0.8rem; margin-top: 0.25rem;"><a href="mailto:laura@lorapr.com">laura@lorapr.com</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================
+           TAB PANEL: STUDENT INSIGHTS
+           ============================================================= -->
+      <section class="tab-panel" id="panel-insights" role="tabpanel" aria-labelledby="tab-insights" hidden="until-found">
+        <div class="section-title-bar">
+          <h2 class="section-title">Alumni Success Stories & Program Culture</h2>
+        </div>
+
+        <div class="card-grid-2">
+          <!-- Spotlight 1 -->
+          <div class="glass-card highlight-card">
+            <div class="glass-card-accent" style="background: var(--primary-grad);">ALUMNI SPOTLIGHT</div>
+            <div class="glass-card-header">
+              <div class="glass-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <h3 class="glass-card-title">Angeles Morales (Class of '19)</h3>
+            </div>
+            <p><strong>Serena Williams Design Crew (SWDC) at Nike</strong></p>
+            <p class="muted" style="font-size: 0.85rem; margin-top: 0.5rem; line-height: 1.5;">
+              Angeles was one of only <strong>two designers selected globally</strong> for an exclusive apparel design residency with Serena Williams and Nike. 
+            </p>
+            <p class="muted" style="font-size: 0.85rem; margin-top: 0.5rem; line-height: 1.5;">
+              Her journey demonstrates that the MFI curriculum and portfolio prep pipeline competes directly at international levels with elite design institutions.
+            </p>
+          </div>
+
+          <!-- Spotlight 2 -->
+          <div class="glass-card">
+            <div class="glass-card-accent" style="background: var(--secondary-grad);">COLLEGE COLLABORATIONS</div>
+            <div class="glass-card-header">
+              <div class="glass-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              </div>
+              <h3 class="glass-card-title">Adidas CLO3D Capsule ('26)</h3>
+            </div>
+            <p><strong>Digital Athletic Uniform Design</strong></p>
+            <p class="muted" style="font-size: 0.85rem; margin-top: 0.5rem; line-height: 1.5;">
+              Students in the <em>Apparel Evaluation & Production</em> course designed uniform capsule layouts in CLO3D.
+            </p>
+            <p class="muted" style="font-size: 0.85rem; margin-top: 0.5rem; line-height: 1.5;">
+              <strong>Two student uniforms were selected by Adidas</strong> for actual, physical team production! Learning CLO3D early gives students major corporate credits before graduating.
+            </p>
+          </div>
+        </div>
+
+        <div class="card-grid-2">
+          <div class="glass-card">
+            <div class="glass-card-header">
+              <div class="glass-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <h3 class="glass-card-title">What Separates Top Students</h3>
+            </div>
+            <ul class="bullet-list muted" style="margin-top: 0.5rem;">
+              <li style="margin-bottom: 0.5rem;"><strong>Process Documentation:</strong> Standout portfolios don't just show final dresses; they show research boards, sketches, failed muslin adjustments, and fabric test scraps.</li>
+              <li style="margin-bottom: 0.5rem;"><strong>Criticism Resilience:</strong> Ability to implement critique from professors and guest designers without taking feedback personally.</li>
+              <li style="margin-bottom: 0.5rem;"><strong>Sustainability Sourcing:</strong> Top awards at the graduate show (such as the Upcycle Project award) value upcycled materials and creative use of manufacturing deadstock.</li>
+            </ul>
+          </div>
+
+          <div class="glass-card">
+            <div class="glass-card-header">
+              <div class="glass-card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </div>
+              <h3 class="glass-card-title">Common Program Mistakes</h3>
+            </div>
+            <ul class="bullet-list muted" style="margin-top: 0.5rem;">
+              <li style="margin-bottom: 0.5rem;"><strong>Style Over Stitch:</strong> Designing highly dramatic visual sketches that are physically impossible to sew or pattern draft due to lack of technical structure.</li>
+              <li style="margin-bottom: 0.5rem;"><strong>Digital Avoidance:</strong> Delaying practice in Adobe Illustrator and CLO3D. Vector flats and 3D simulation are core requirements in advanced courses.</li>
+              <li style="margin-bottom: 0.5rem;"><strong>Poor Studio Timing:</strong> Waiting until the night before to construct a garment. Seam errors under stress lead to crooked hems and failed grading checks.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Culture details card -->
+        <div class="glass-card">
+          <div class="glass-card-header">
+            <div class="glass-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21a9.01 9.01 0 0 0 9-9 9.01 9.01 0 0 0-9-9 9.01 9.01 0 0 0-9 9 9.01 9.01 0 0 0 9 9z"/><path d="M12 1v22"/><path d="M12 12H1"/></svg>
+            </div>
+            <h3 class="glass-card-title">Miami Fashion Institute Culture</h3>
+          </div>
+          <p class="muted" style="font-size: 0.9rem; margin-bottom: 0.75rem;">
+            MFI is deeply connected to sustainability and digital fashion, shaping South Florida's future workforce:
+          </p>
+          <div class="card-grid-2">
+            <div>
+              <h4 style="color: var(--accent-neon-blue); font-size: 0.95rem; margin-bottom: 0.25rem;">Sustainability Sourcing</h4>
+              <p class="muted" style="font-size: 0.85rem; line-height: 1.5;">
+                Students actively upcycle deadstock fabrics for challenges. Events like Earth Day Miami feature sustainable garments, and guests like project runway winner Jhoan Sebastian Grey lecture on sustainable craftsmanship.
+              </p>
+            </div>
+            <div>
+              <h4 style="color: var(--accent-green); font-size: 0.95rem; margin-bottom: 0.25rem;">Digital Atelier Focus</h4>
+              <p class="muted" style="font-size: 0.85rem; line-height: 1.5;">
+                In October 2025 MFI hosted its first-ever Digital Fashion Show. Complex garments are simulated digitally in CLO3D before fabrics are even purchased, reducing environmental waste.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================
+           TAB PANEL: OUTREACH EMAILS
+           ============================================================= -->
+      <section class="tab-panel" id="panel-outreach" role="tabpanel" aria-labelledby="tab-outreach" hidden="until-found">
+        <div class="section-title-bar">
+          <h2 class="section-title">Outreach Email Generator</h2>
+        </div>
+
+        <div class="outreach-split">
+          <!-- Inputs & Template Selector -->
+          <div class="outreach-sidebar">
+            <div class="glass-card" style="padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem;">
+              <h3 style="font-size: 0.95rem; font-weight: 700; color: var(--primary-color);">1. Enter Your Details</h3>
+              <div class="input-group">
+                <label class="input-label" for="outreach-phone">Your Phone</label>
+                <input class="input-field" type="text" id="outreach-phone" placeholder="305-555-0199" value="[Your Phone]">
+              </div>
+              <div class="input-group">
+                <label class="input-label" for="outreach-email">Your Email</label>
+                <input class="input-field" type="email" id="outreach-email" placeholder="djoulie.student@email.com" value="[Your Email]">
+              </div>
+            </div>
+
+            <div class="glass-card" style="padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem;">
+              <h3 style="font-size: 0.95rem; font-weight: 700; color: var(--secondary-color);">2. Select Template</h3>
+              <div class="email-template-selector" id="email-selector">
+                <button class="selector-btn active" onclick="loadEmailTemplate(1);">
+                  <span class="selector-btn-title">MFI Chair Intro (Oscar Lopez)</span>
+                  <span class="selector-btn-subtitle">Requesting June 4 show tickets</span>
+                </button>
+                <button class="selector-btn" onclick="loadEmailTemplate(2);">
+                  <span class="selector-btn-title">PR Ticket Request (Laura PR)</span>
+                  <span class="selector-btn-subtitle">Requesting show entry</span>
+                </button>
+                <button class="selector-btn" onclick="loadEmailTemplate(3);">
+                  <span class="selector-btn-title">Post-Show Thank You (Oscar Lopez)</span>
+                  <span class="selector-btn-subtitle">Send after June 4 attendance</span>
+                </button>
+                <button class="selector-btn" onclick="loadEmailTemplate(4);">
+                  <span class="selector-btn-title">General Sourcing Inquiries</span>
+                  <span class="selector-btn-subtitle">Ask about Adobe CC/Sewing kits</span>
+                </button>
+                <button class="selector-btn" onclick="loadEmailTemplate(5);">
+                  <span class="selector-btn-title">MIAFW Volunteer Inquiry</span>
+                  <span class="selector-btn-subtitle">Send in September 2026</span>
+                </button>
+                <button class="selector-btn" onclick="loadEmailTemplate(6);">
+                  <span class="selector-btn-title">Trade Show Participation</span>
+                  <span class="selector-btn-subtitle">Send in Jan 2027</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Email Preview Display -->
+          <div class="email-display-card">
+            <div class="email-metadata">
+              <div class="email-meta-row">
+                <span class="email-meta-label">To:</span>
+                <span class="email-meta-val" id="email-to">olopez7@mdc.edu</span>
+              </div>
+              <div class="email-meta-row">
+                <span class="email-meta-label">Subject:</span>
+                <span class="email-meta-val" id="email-subject">Prospective Fall 2026 Student – Attending the June 4 Graduate Show?</span>
+              </div>
+            </div>
+            
+            <div class="email-body-editor" id="email-body" contenteditable="true">
+              <!-- Content loaded via script -->
+            </div>
+
+            <div class="email-actions">
+              <button class="btn-action-primary" onclick="copyEmailToClipboard();">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy Content
+              </button>
+              <button class="btn-action-secondary" onclick="openMailtoLink();">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                Open in Mail App
+              </button>
+              <span class="copy-success-badge" id="copy-success-badge">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                Copied!
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================
+           TAB PANEL: RESEARCH PROMPTS
+           ============================================================= -->
+      <section class="tab-panel" id="panel-prompts" role="tabpanel" aria-labelledby="tab-prompts" hidden="until-found">
+        <div class="section-title-bar">
+          <h2 class="section-title">Deep Research Sourcing Prompts</h2>
+        </div>
+        
+        <p class="muted" style="margin-bottom: 0.5rem;">
+          Use these copyable prompts to run research on search engines or AI chats to expand details of your studies.
+        </p>
+
+        <div class="card-grid-2">
+          <!-- Prompt Card 1 -->
+          <div class="prompt-card">
+            <div class="prompt-header">
+              <span>ROUND 1 • PROMPT 1</span>
+              <span class="badge badge-secondary">CURRICULUM</span>
+            </div>
+            <h4 style="font-size: 0.95rem; font-weight: 700;">Program Structure & Curriculum</h4>
+            <div class="prompt-text" id="prompt-text-1">Research Miami Dade College's Fashion Design Certification program in detail. Find:
+- Complete list of courses required for the certification
+- Credit hours and course sequence/prerequisites
+- Program learning outcomes and competencies
+- Whether it's the "Fashion Design Technology" certificate or another specific title
+- Any specialization tracks or elective options
+- Lab fees, material costs, or supply lists mentioned
+- Faculty names and their professional backgrounds
+- Any industry partnerships or internship components</div>
+            <button class="prompt-btn" onclick="copyText('prompt-text-1', this)">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Prompt
+            </button>
+          </div>
+
+          <!-- Prompt Card 2 -->
+          <div class="prompt-card">
+            <div class="prompt-header">
+              <span>ROUND 1 • PROMPT 2</span>
+              <span class="badge badge-blue">RESOURCES</span>
+            </div>
+            <h4 style="font-size: 0.95rem; font-weight: 700;">Course Catalog Deep Dive</h4>
+            <div class="prompt-text" id="prompt-text-2">Find the Miami Dade College course catalog entries for all fashion design courses.
+For each course, find:
+- Official course description and objectives
+- Textbooks listed (check MDC bookstore, faculty syllabi shared online, RateMyProfessor reviews mentioning books)
+- Software requirements (Adobe Illustrator, CLO3D, Browzwear, etc.)
+- Skills taught (draping, flat pattern, CAD, etc.)
+- Any student work examples shared publicly</div>
+            <button class="prompt-btn" onclick="copyText('prompt-text-2', this)">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Prompt
+            </button>
+          </div>
+
+          <!-- Prompt Card 3 -->
+          <div class="prompt-card">
+            <div class="prompt-header">
+              <span>ROUND 1 • PROMPT 3</span>
+              <span class="badge badge-primary">COMMUNITY</span>
+            </div>
+            <h4 style="font-size: 0.95rem; font-weight: 700;">Student & Alumni Intelligence</h4>
+            <div class="prompt-text" id="prompt-text-3">Search for Miami Dade College fashion design students and alumni experiences:
+- Reviews on RateMyProfessor for fashion design faculty
+- Student portfolios from MDC fashion program (Behance, Instagram, LinkedIn)
+- Any fashion show footage or programs from MDC (annual shows, capstone presentations)
+- Reddit, College Confidential, or forum posts about the MDC fashion program
+- LinkedIn profiles of graduates - where did they end up working?
+- Any student interviews or features in local Miami media</div>
+            <button class="prompt-btn" onclick="copyText('prompt-text-3', this)">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Prompt
+            </button>
+          </div>
+
+          <!-- Prompt Card 4 -->
+          <div class="prompt-card">
+            <div class="prompt-header">
+              <span>ROUND 2 • PROMPT 4</span>
+              <span class="badge badge-green">MATERIAL</span>
+            </div>
+            <h4 style="font-size: 0.95rem; font-weight: 700;">Textbooks & Learning Sourcing</h4>
+            <div class="prompt-text" id="prompt-text-4">Identify the most commonly used textbooks in fashion design certificate programs at community colleges, specifically:
+- Pattern making textbooks (Helen Joseph-Armstrong "Patternmaking for Fashion Design"?)
+- Draping textbooks (Hilde Jaffe? Connie Amaden-Crawford?)
+- Fashion illustration books used at college level
+- Sewing/construction technique manuals
+- Textile science fundamentals textbooks
+- Fashion history survey texts
+- CAD/digital design resources for fashion
+- Any MDC-specific course packs or custom materials
+
+Cross-reference with MDC bookstore listings and any publicly available syllabi.</div>
+            <button class="prompt-btn" onclick="copyText('prompt-text-4', this)">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Prompt
+            </button>
+          </div>
+
+          <!-- Prompt Card 5 -->
+          <div class="prompt-card">
+            <div class="prompt-header">
+              <span>ROUND 2 • PROMPT 5</span>
+              <span class="badge badge-orange">TECHNICAL</span>
+            </div>
+            <h4 style="font-size: 0.95rem; font-weight: 700;">Technical Skills Breakdown</h4>
+            <div class="prompt-text" id="prompt-text-5">Research what technical skills are taught in a Fashion Design Certification at the community college level. Break down by skill area:
+
+CONSTRUCTION:
+- What sewing techniques from beginner to advanced?
+- What equipment (industrial machines, sergers, etc.)?
+- What garment types are typically constructed?
+
+PATTERN MAKING:
+- Flat pattern vs. draping - what's covered?
+- What blocks/slopers are taught?
+- Grading and marker making?
+
+DESIGN:
+- Fashion illustration techniques and media
+- Digital design tools (which Adobe suite skills?)
+- Trend forecasting methods
+- Color theory specific to fashion
+
+TEXTILES:
+- Fiber identification and properties
+- Fabric construction methods
+- Finishing and dyeing basics
+
+BUSINESS:
+- Fashion merchandising basics
+- Portfolio development
+- Industry presentation standards</div>
+            <button class="prompt-btn" onclick="copyText('prompt-text-5', this)">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Prompt
+            </button>
+          </div>
+
+          <!-- Prompt Card 6 -->
+          <div class="prompt-card">
+            <div class="prompt-header">
+              <span>ROUND 2 • PROMPT 6</span>
+              <span class="badge badge-blue">SOFTWARE</span>
+            </div>
+            <h4 style="font-size: 0.95rem; font-weight: 700;">Software & Digital Tools</h4>
+            <div class="prompt-text" id="prompt-text-6">Research what digital tools and software are used in Miami Dade College fashion programs and similar certificate programs in 2025-2026:
+- Adobe Illustrator for fashion flats - what level of proficiency?
+- Adobe Photoshop for textile design and rendering
+- CLO3D or other 3D garment simulation software
+- Any PLM (Product Lifecycle Management) tools
+- Digital portfolio platforms expected
+- Presentation software standards
+- Any emerging AI tools being integrated into fashion education</div>
+            <button class="prompt-btn" onclick="copyText('prompt-text-6', this)">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Prompt
+            </button>
+          </div>
+
+          <!-- Prompt Card 7 -->
+          <div class="prompt-card">
+            <div class="prompt-header">
+              <span>ROUND 3 • PROMPT 7</span>
+              <span class="badge badge-secondary">PORTFOLIO</span>
+            </div>
+            <h4 style="font-size: 0.95rem; font-weight: 700;">Portfolio Standards</h4>
+            <div class="prompt-text" id="prompt-text-7">Research what constitutes an excellent student portfolio for fashion design certificate programs:
+- What pieces/projects are typically required?
+- How many looks in a final collection?
+- Industry-standard portfolio format and presentation
+- Digital vs. physical portfolio expectations
+- What do employers/transfer schools want to see?
+- Examples of award-winning student work from similar programs
+- Portfolio review criteria used by fashion programs</div>
+            <button class="prompt-btn" onclick="copyText('prompt-text-7', this)">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Prompt
+            </button>
+          </div>
+
+          <!-- Prompt Card 8 -->
+          <div class="prompt-card">
+            <div class="prompt-header">
+              <span>ROUND 3 • PROMPT 8</span>
+              <span class="badge badge-orange">PRACTICE</span>
+            </div>
+            <h4 style="font-size: 0.95rem; font-weight: 700;">Pre-Program Skill Building</h4>
+            <div class="prompt-text" id="prompt-text-8">Create a comprehensive list of skills Djoulie can practice BEFORE classes start to have a significant advantage:
+
+SEWING PRACTICE:
+- What garments to practice constructing (from simple to complex)
+- Key techniques to master: zippers, buttonholes, darts, seam finishes
+- Recommended practice fabric types
+
+DRAWING PRACTICE:
+- Fashion figure proportions (9-head or 10-head croquis)
+- Fabric rendering techniques (different textures)
+- Technical flat sketching conventions
+- Daily sketch practice recommendations
+
+PATTERN MAKING BASICS:
+- Basic bodice block/sloper construction
+- Simple skirt patterns
+- Understanding ease and fit
+
+DIGITAL SKILLS:
+- Adobe Illustrator fashion-specific tutorials
+- Building a digital flat library
+- Mood board and presentation design</div>
+            <button class="prompt-btn" onclick="copyText('prompt-text-8', this)">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Prompt
+            </button>
+          </div>
+
+          <!-- Prompt Card 9 -->
+          <div class="prompt-card">
+            <div class="prompt-header">
+              <span>ROUND 3 • PROMPT 9</span>
+              <span class="badge badge-primary">INDUSTRY</span>
+            </div>
+            <h4 style="font-size: 0.95rem; font-weight: 700;">Miami Fashion Industry Context</h4>
+            <div class="prompt-text" id="prompt-text-9">Research the Miami fashion industry landscape to contextualize the program:
+- Major fashion companies headquartered in or near Miami
+- Miami Fashion Week and related events
+- Swimwear/resort wear industry (Miami's specialty)
+- Latin American fashion connections and influence
+- Local boutiques, designers, and ateliers that hire from MDC
+- Internship opportunities in South Florida fashion
+- How MDC's program connects students to local industry
+- Any advisory board members from industry listed for the program</div>
+            <button class="prompt-btn" onclick="copyText('prompt-text-9', this)">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Prompt
+            </button>
+          </div>
+
+          <!-- Prompt Card 10 -->
+          <div class="prompt-card">
+            <div class="prompt-header">
+              <span>ROUND 4 • PROMPT 10</span>
+              <span class="badge badge-green">PATHWAY</span>
+            </div>
+            <h4 style="font-size: 0.95rem; font-weight: 700;">Transfer & Career Pathways</h4>
+            <div class="prompt-text" id="prompt-text-10">Research what comes after the MDC Fashion Design Certificate:
+- Does MDC offer an AS degree in Fashion Design Technology?
+- Transfer articulation agreements with 4-year schools (FIU, SCAD, Parsons, FIT?)
+- Career positions available with just the certificate
+- Salary expectations in South Florida fashion industry
+- Professional certifications that complement the program
+- Continuing education options</div>
+            <button class="prompt-btn" onclick="copyText('prompt-text-10', this)">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Prompt
+            </button>
+          </div>
+
+          <!-- Prompt Card 11 -->
+          <div class="prompt-card">
+            <div class="prompt-header">
+              <span>ROUND 4 • PROMPT 11</span>
+              <span class="badge badge-blue">SUPPLIES</span>
+            </div>
+            <h4 style="font-size: 0.95rem; font-weight: 700;">Supplies & Equipment Investment</h4>
+            <div class="prompt-text" id="prompt-text-11">Research the tools, supplies, and equipment needed for a fashion design program:
+- Sewing machine recommendations (home practice machine)
+- Essential notions and tools list
+- Dress form/mannequin specs
+- Drawing supplies (markers, pencils, papers)
+- Fabric starter stash recommendations
+- Total estimated cost for supplies
+- Where to buy fabric and supplies in Miami (fabric district, stores)
+- Online suppliers for specialty items</div>
+            <button class="prompt-btn" onclick="copyText('prompt-text-11', this)">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Prompt
+            </button>
+          </div>
+
+          <!-- Prompt Card 12 -->
+          <div class="prompt-card">
+            <div class="prompt-header">
+              <span>ROUND 4 • PROMPT 12</span>
+              <span class="badge badge-secondary">STRATEGY</span>
+            </div>
+            <h4 style="font-size: 0.95rem; font-weight: 700;">Competitive Advantages</h4>
+            <div class="prompt-text" id="prompt-text-12">Research what separates top-performing fashion design students from average ones:
+- Common mistakes first-semester students make
+- What professors value most in student work
+- Time management strategies for studio-heavy programs
+- How to build industry connections while still in school
+- Competitions and opportunities open to certificate students
+- Study groups, sewing circles, or fashion communities in Miami
+- Online communities and resources for fashion students</div>
+            <button class="prompt-btn" onclick="copyText('prompt-text-12', this)">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Prompt
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- -------------------------------------------------------------
+       JAVASCRIPT DYNAMIC CODE
+       ------------------------------------------------------------- -->
+  <script>
+    // Countdown Timer logic to August 24, 2026 09:00 AM
+    const targetDate = new Date('August 24, 2026 09:00:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const difference = targetDate - now;
+
+      if (difference <= 0) {
+        document.getElementById('countdown-timer').innerText = "Program Started!";
+        return;
+      }
+
+      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+      document.getElementById('countdown-timer').innerText = 
+        `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    // Run countdown update every second
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // -------------------------------------------------------------
+    // TAB NAVIGATION SWITCHER
+    // -------------------------------------------------------------
+    const tabs = document.querySelectorAll('#main-tabs .nav-btn');
+    const panels = document.querySelectorAll('main .tab-panel');
+
+    // Feature detection for hidden="until-found"
+    const supportsUntilFound = 'onbeforematch' in HTMLElement.prototype;
+    if (!supportsUntilFound) {
+      panels.forEach(panel => {
+        if (panel.hasAttribute('hidden') && panel.getAttribute('hidden') === 'until-found') {
+          panel.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const targetPanelId = tab.getAttribute('aria-controls');
+        activateTabByPanelId(targetPanelId, tab);
+      });
+    });
+
+    function activateTab(tabBtnId) {
+      const tabBtn = document.getElementById(tabBtnId);
+      if (tabBtn) {
+        const targetPanelId = tabBtn.getAttribute('aria-controls');
+        activateTabByPanelId(targetPanelId, tabBtn);
+      }
+    }
+
+    function activateTabByPanelId(panelId, activeTabButton) {
+      panels.forEach(panel => {
+        if (panel.id === panelId) {
+          panel.removeAttribute('hidden');
+        } else {
+          if (supportsUntilFound) {
+            panel.setAttribute('hidden', 'until-found');
+          } else {
+            panel.setAttribute('hidden', '');
+          }
+        }
+      });
+
+      tabs.forEach(btn => {
+        if (btn === activeTabButton) {
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+        } else {
+          btn.classList.remove('active');
+          btn.setAttribute('aria-selected', 'false');
+        }
+      });
+      
+      // Scroll to top of content area on navigation (smoothly)
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Support for browser native "Find in page" (Ctrl+F) matching elements in hidden tabs
+    document.addEventListener('beforematch', (e) => {
+      // Find the parent panel of the matched element
+      const matchedPanel = e.target.closest('.tab-panel');
+      if (matchedPanel) {
+        const matchingTabButton = Array.from(tabs).find(
+          btn => btn.getAttribute('aria-controls') === matchedPanel.id
+        );
+        if (matchingTabButton) {
+          activateTabByPanelId(matchedPanel.id, matchingTabButton);
+        }
+      }
+    });
+
+    // -------------------------------------------------------------
+    // LOCAL STORAGE CHECKBOX SYNC & PROGRESS CALCULATIONS
+    // -------------------------------------------------------------
+    const allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+
+    // Load initial states from LocalStorage
+    allCheckboxes.forEach(checkbox => {
+      const saveId = checkbox.getAttribute('data-save-id');
+      if (saveId) {
+        const savedState = localStorage.getItem(`mca-prep-${saveId}`);
+        if (savedState === 'true') {
+          checkbox.checked = true;
+        }
+      }
+    });
+
+    // Calculate initial progress
+    calculateOverallProgress();
+
+    function calculateOverallProgress() {
+      let total = 0;
+      let checked = 0;
+
+      allCheckboxes.forEach(checkbox => {
+        const saveId = checkbox.getAttribute('data-save-id');
+        if (saveId) {
+          total++;
+          if (checkbox.checked) {
+            checked++;
+          }
+          // Save state to LocalStorage
+          localStorage.setItem(`mca-prep-${saveId}`, checkbox.checked ? 'true' : 'false');
+        }
+      });
+
+      const percentage = total > 0 ? Math.round((checked / total) * 100) : 0;
+      
+      // Update visual trackers
+      document.getElementById('progress-percent').innerText = `${percentage}%`;
+      document.getElementById('progress-bar-fill').style.width = `${percentage}%`;
+    }
+
+    // -------------------------------------------------------------
+    // OUTREACH EMAIL TEMPLATES DATA & LOGIC
+    // -------------------------------------------------------------
+    let currentTemplateId = 1;
+    const phoneInput = document.getElementById('outreach-phone');
+    const emailInput = document.getElementById('outreach-email');
+
+    // Load values from localStorage if they exist
+    if (localStorage.getItem('outreach-phone-val')) {
+      phoneInput.value = localStorage.getItem('outreach-phone-val');
+    }
+    if (localStorage.getItem('outreach-email-val')) {
+      emailInput.value = localStorage.getItem('outreach-email-val');
+    }
+
+    const emailTemplates = {
+      1: {
+        to: "olopez7@mdc.edu",
+        subject: "Prospective Fall 2026 Student – Attending the June 4 Graduate Show?",
+        body: (phone, email) => `Dear Professor Lopez,
+
+My name is Djoulie, and I am an incoming student for the Fashion Design program starting Fall 2026. I am incredibly excited about the Miami Fashion Institute and have been preparing this summer to make the most of the program.
+
+I saw the announcement about the Annual Graduate Fashion Show on June 4 at the Freedom Tower and would love the opportunity to attend. As someone about to begin the program, seeing the work of graduating students would be incredibly inspiring and motivating.
+
+Is there any way for prospective students to attend or observe the show? I would also be happy to volunteer in any capacity if that would be helpful.
+
+Additionally, I wanted to introduce myself early. I've been dedicating my evenings and weekends to building foundational skills in sewing, pattern making, and Adobe Illustrator, and I'm also beginning to learn CLO3D after reading about the amazing Adidas collaboration. I want to come in prepared and ready to contribute from Day 1.
+
+If you have any recommendations for how I can best prepare before August, or if there are any summer events or open houses I should attend, I would greatly appreciate the guidance.
+
+Thank you so much for your time, and congratulations on 10 years of the Miami Fashion Institute.
+
+Best regards,
+
+Djoulie
+Phone: ${phone}
+Email: ${email}`
+      },
+      2: {
+        to: "laura@lorapr.com",
+        subject: "Attendance Request – MFI Graduate Fashion Show, June 4",
+        body: (phone, email) => `Hi Laura,
+
+I hope this message finds you well. I'm an incoming Fashion Design student at the Miami Fashion Institute beginning Fall 2026, and I would love the opportunity to attend the Annual Graduate Fashion Show on June 4 at the Freedom Tower.
+
+As a prospective student, attending this event would be an incredible way to see the caliber of work the program produces and to connect with the MFI community before classes begin.
+
+Please let me know if there is a way to request an invitation or if there are any public viewing options available.
+
+Thank you for your time!
+
+Best,
+
+Djoulie
+Phone: ${phone}
+Email: ${email}`
+      },
+      3: {
+        to: "olopez7@mdc.edu",
+        subject: "Thank You – Inspired by the Graduate Show",
+        body: (phone, email) => `Dear Professor Lopez,
+
+Thank you so much for the opportunity to attend the Graduate Show. The collections were incredibly inspiring, and seeing the student work confirmed that I am in exactly the right place.
+
+I wanted to follow up with a few questions as I prepare for Fall:
+
+1. Are there any specific supplies or materials I should purchase before the first day of class?
+2. Will students need their own Adobe Creative Cloud subscription, or does MDC provide access?
+3. Is there a student orientation or meet-and-greet before classes begin in August?
+4. Are there any summer workshops or continuing education courses at MFI I could take before the semester starts?
+
+I'm committed to arriving as prepared as possible. Thank you again for your guidance.
+
+Best regards,
+
+Djoulie
+Phone: ${phone}
+Email: ${email}`
+      },
+      4: {
+        to: "olopez7@mdc.edu",
+        subject: "Fall 2026 Incoming Student – Preparation Questions",
+        body: (phone, email) => `Dear Miami Fashion Institute Team,
+
+My name is Djoulie and I will be starting the Fashion Design AS program this Fall 2026. I am writing to ask a few preparation questions:
+
+1. Supply list: Is there a recommended supply/materials list for first-semester students? I'd like to purchase everything in advance.
+2. Software: Do students need to purchase Adobe Creative Cloud, or is it provided through MDC? Are there any other required software programs (CLO3D, etc.)?
+3. Textbooks: Are textbook lists available yet for Fall 2026 courses? I'd like to start reading early.
+4. Events: Are there any summer events, open houses, or orientation sessions for incoming Fashion Design students?
+5. Sewing machine: Do students need a personal sewing machine for homework, or is all construction done in the campus lab?
+
+I've been spending the summer building my skills in sewing, illustration, and digital design, and I want to make sure I'm aligned with program expectations.
+
+Thank you very much for your time.
+
+Best regards,
+
+Djoulie
+Phone: ${phone}
+Email: ${email}`
+      },
+      5: {
+        to: "info@miamifashionweek.com",
+        subject: "Student Volunteer Opportunity – MIAFW 2026",
+        body: (phone, email) => `Dear Miami Fashion Week Team,
+
+I am a first-year Fashion Design student at the Miami Fashion Institute at Miami Dade College. I am very interested in volunteering at Miami Fashion Week 2026 in any capacity — backstage assistance, front of house, event setup, or any other role where I can contribute and learn.
+
+I understand that MIAFW has a strong partnership with MFI, and I would love to be part of the event from the student side. Please let me know if there is a volunteer application process or a contact person I should reach out to.
+
+Thank you for the incredible work you do connecting students with the fashion industry.
+
+Best regards,
+
+Djoulie
+Miami Fashion Institute, Miami Dade College
+Phone: ${phone}
+Email: ${email}`
+      },
+      6: {
+        to: "info@theshow.miami",
+        subject: "MDC Fashion Student – Participation in The Show Miami 2027",
+        body: (phone, email) => `Dear Show Miami Team,
+
+I am a Fashion Design student at the Miami Fashion Institute at Miami Dade College. I learned that MDC students have participated in The Show Miami in previous years with a special exhibiting area and opportunities to interact with brand exhibitors and retailers.
+
+I would love to be involved in the next edition. Could you let me know:
+1. How MDC students can sign up to participate?
+2. Is there a volunteer or assistant program?
+3. Are there any preparation requirements?
+
+Thank you for supporting fashion students in Miami.
+
+Best regards,
+
+Djoulie
+Miami Fashion Institute, Miami Dade College
+Phone: ${phone}
+Email: ${email}`
+      }
+    };
+
+    function loadEmailTemplate(id) {
+      currentTemplateId = id;
+      
+      // Update template list buttons
+      const buttons = document.querySelectorAll('#email-selector .selector-btn');
+      buttons.forEach((btn, index) => {
+        if (index + 1 === id) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      // Update To and Subject fields
+      const template = emailTemplates[id];
+      document.getElementById('email-to').innerText = template.to;
+      document.getElementById('email-subject').innerText = template.subject;
+
+      // Update Body
+      const phoneVal = phoneInput.value || "[Your Phone]";
+      const emailVal = emailInput.value || "[Your Email]";
+      document.getElementById('email-body').innerText = template.body(phoneVal, emailVal);
+    }
+
+    // Listen for input changes to rebuild email content
+    [phoneInput, emailInput].forEach(input => {
+      input.addEventListener('input', () => {
+        // Save values in localStorage
+        localStorage.setItem('outreach-phone-val', phoneInput.value);
+        localStorage.setItem('outreach-email-val', emailInput.value);
+        loadEmailTemplate(currentTemplateId);
+      });
+    });
+
+    // Copy current email to clipboard
+    function copyEmailToClipboard() {
+      const bodyText = document.getElementById('email-body').innerText;
+      navigator.clipboard.writeText(bodyText).then(() => {
+        const badge = document.getElementById('copy-success-badge');
+        badge.classList.add('show');
+        setTimeout(() => {
+          badge.classList.remove('show');
+        }, 2000);
+      });
+    }
+
+    // Open mailto link
+    function openMailtoLink() {
+      const to = document.getElementById('email-to').innerText;
+      const subject = encodeURIComponent(document.getElementById('email-subject').innerText);
+      const body = encodeURIComponent(document.getElementById('email-body').innerText);
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    }
+
+    // Load initial email template
+    loadEmailTemplate(1);
+
+    // -------------------------------------------------------------
+    // COPY UTILITY FOR RESEARCH PROMPTS
+    // -------------------------------------------------------------
+    function copyText(elementId, btnElement) {
+      const text = document.getElementById(elementId).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = btnElement.innerHTML;
+        btnElement.innerHTML = `
+          <svg width="12" height="12" fill="none" stroke="var(--accent-green)" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Copied!
+        `;
+        btnElement.style.borderColor = 'var(--accent-green)';
+        btnElement.style.color = 'var(--accent-green)';
+        setTimeout(() => {
+          btnElement.innerHTML = originalText;
+          btnElement.style.borderColor = '';
+          btnElement.style.color = '';
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
